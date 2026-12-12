@@ -1,97 +1,106 @@
 <!doctype html>
-<html lang="es" data-theme="light">
+<html lang="es-CL" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CV Franco Millanes Araya | Desarrollador Full-Stack y Soporte TI</title>
-<meta name="description" content="Currículum de Franco Millanes Araya, Ingeniero en Informática. Desarrollador Full-Stack y Soporte TI en Curicó, Maule.">
+<!-- Archivo generado por tools/make_cv.py desde tools/cv_template.html. No editar a mano. -->
+<title>CV Franco Millanes Araya | Soporte TI y Desarrollador Full-Stack</title>
+<meta name="description" content="Currículum de Franco Millanes Araya, Ingeniero en Informática. Soporte TI en Aurora Australis y desarrollador full-stack en Curicó, Maule.">
+<link rel="canonical" href="https://franko2015.github.io/freelancer/cv.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231c1917'/%3E%3Ctext x='50' y='65' font-size='46' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EFM%3C/text%3E%3C/svg%3E">
+<script>(function(d){try{var t=localStorage.getItem("theme");d.setAttribute("data-theme",t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/main.css">
 <style>
-.cv{max-width:860px;margin:32px auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:44px;box-shadow:var(--shadow)}
-.cv h1{font-size:32px;margin:0}
-.cv .role{color:var(--brand);font-weight:700;margin:4px 0 12px}
-.cv .contact-line{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--muted);font-size:14.5px;margin:0 0 6px;padding:0;list-style:none}
-.cv h2{font-size:15px;text-transform:uppercase;letter-spacing:.12em;color:var(--brand);border-bottom:2px solid var(--line);padding-bottom:6px;margin:30px 0 14px}
-.cv h3{font-size:16.5px;margin:0}
-.cv .job{margin:0 0 18px}
-.cv .job .org{color:var(--muted);font-size:14.5px}
-.cv ul.b{margin:6px 0 0;padding-left:20px;color:var(--text);font-size:15px}
-.cv .skills-line{margin:0 0 6px;font-size:15px}
-.cv .skills-line b{color:var(--text)}
-.actions{max-width:860px;margin:24px auto 0;padding:0 20px;display:flex;gap:10px;flex-wrap:wrap}
-@media (max-width:640px){.cv{padding:24px 18px;margin:16px 12px}}
-@media print{.cv{box-shadow:none;border:0;margin:0;padding:0}.actions{display:none}}
+.cv{max-width:860px;margin:24px auto 64px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:48px 52px}
+.cv h1{font-size:34px;letter-spacing:-.03em;line-height:1.1;margin:0}
+.cv .role{color:var(--text);font-weight:600;margin:6px 0 14px;font-size:17px}
+.cv .contact-line{display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--muted);font-size:14.5px;margin:0 0 4px;padding:0;list-style:none}
+.cv .contact-line a{color:var(--muted)}
+.cv h2{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--faint);border-bottom:1px solid var(--line);padding-bottom:8px;margin:34px 0 16px}
+.cv h3{font-size:17px;margin:0;letter-spacing:-.01em}
+.cv p{margin:0 0 8px}
+.cv .cv-job{margin:0 0 20px}
+.cv .cv-job .org{color:var(--muted);font-size:14.5px;margin:2px 0 0}
+.cv ul.b{margin:8px 0 0;padding-left:20px;font-size:15px}
+.cv ul.b li{margin:0 0 5px}
+.cv .skills-line{font-size:15px;margin:0 0 8px}
+.cv-actions{max-width:860px;margin:32px auto 0;padding:0 24px;display:flex;gap:10px;flex-wrap:wrap}
+@media (max-width:700px){.cv{padding:26px 20px;margin:16px 12px 40px}.cv-actions{padding:0 12px}}
+@media print{
+  @page{margin:14mm}
+  body{background:#fff;color:#000;font-size:12px}
+  .cv{box-shadow:none;border:0;margin:0;padding:0;max-width:none;background:#fff}
+  .cv-actions,.skip{display:none!important}
+  .cv a{color:#000;text-decoration:none}
+  .cv h2{color:#000;border-color:#999}
+  .cv .cv-job{break-inside:avoid}
+}
 </style>
 </head>
 <body>
-<div class="actions">
+<a class="skip" href="#cv">Saltar al CV</a>
+<nav class="cv-actions" aria-label="Acciones del CV">
   <a class="btn" href="index.html">← Volver al portafolio</a>
-  <button class="btn primary" onclick="window.print()">Descargar PDF / Imprimir</button>
-  <a class="btn" href="assets/cv/CV_Franco_Millanes_Desarrollador.docx" download>Word: Desarrollador</a>
+  <button class="btn primary" type="button" onclick="window.print()">Guardar como PDF o imprimir</button>
   <a class="btn" href="assets/cv/CV_Franco_Millanes_Soporte_TI.docx" download>Word: Soporte TI</a>
-</div>
+  <a class="btn" href="assets/cv/CV_Franco_Millanes_Desarrollador.docx" download>Word: Desarrollador</a>
+</nav>
 
-<article class="cv">
+<main>
+<article class="cv" id="cv">
   <h1>Franco Millanes Araya</h1>
-  <p class="role">Ingeniero en Informática · Desarrollador Full-Stack · Ingeniero de Soporte TI</p>
+  <p class="role">Ingeniero en Informática · Soporte TI · Desarrollador Full-Stack</p>
   <ul class="contact-line">
     <li>Romeral, Curicó, Región del Maule, Chile</li>
     <li>+56 9 9811 0665</li>
-    <li>francoding.dev@gmail.com</li>
+    <li><a href="mailto:francoding.dev@gmail.com">francoding.dev@gmail.com</a></li>
   </ul>
   <ul class="contact-line">
-    <li>github.com/Franko2015</li>
-    <li>franko2015.github.io/freelancer</li>
-    <li>linkedin.com/in/franco-millanes-araya-a69b2342b</li>
+    <li><a href="https://github.com/Franko2015">github.com/Franko2015</a></li>
+    <li><a href="https://franko2015.github.io/freelancer/">franko2015.github.io/freelancer</a></li>
+    <li><a href="https://www.linkedin.com/in/franco-millanes-araya-a69b2342b/">linkedin.com/in/franco-millanes-araya-a69b2342b</a></li>
   </ul>
-  <ul class="contact-line"><li>Abierto a nuevas oportunidades · Remoto o presencial en el Maule y zonas cercanas · Vehículo propio</li></ul>
+  <ul class="contact-line"><li>Abierto a nuevos desafíos · Remoto o presencial en el Maule y zonas cercanas · Vehículo propio</li></ul>
 
   <h2>Perfil profesional</h2>
-  <p>Ingeniero en Informática con más de 2 años de experiencia en soporte TI e infraestructura para clientes empresariales (Windows Server, Active Directory, Azure, Microsoft 365, Fortinet, VMware, Zabbix) y proyectos propios de desarrollo full-stack con Angular, Node.js, TypeScript, PHP y MySQL, incluyendo integración de IA. Busco trabajo como desarrollador o soporte TI, remoto o presencial en el Maule y alrededores.</p>
-
-  <h2>Habilidades técnicas</h2>
-  <p class="skills-line"><b>Desarrollo:</b> PHP (avanzado), TypeScript (avanzado), Angular (intermedio), Node.js y Express (intermedio), MySQL (intermedio), Kotlin y C# (básico), APIs REST, JWT, Git</p>
-  <p class="skills-line"><b>Infraestructura:</b> Active Directory (avanzado), Docker (avanzado), Azure (intermedio), Microsoft 365 (intermedio), Linux (intermedio), Windows Server, VMware, Fortinet, VPN, redes (básico)</p>
-  <p class="skills-line"><b>Monitoreo y soporte:</b> Zabbix, PowerShell, gestión de incidentes y tickets, escalamiento, documentación técnica</p>
+  <p>Ingeniero en Informática con más de 2 años de experiencia en soporte TI e infraestructura y desarrollador web full-stack. Actualmente trabajo como Soporte TI en Aurora Australis, donde atiendo a los usuarios en planta y aporto al sistema de incidencias trabajando con los KPIs de la empresa. En Tibox Chile resolví 5 o más tickets diarios con respuesta de 1 hora en emergencias. Tengo 9 proyectos con código público, 7 con demo en vivo (TypeScript, Angular, Next.js, Node.js, PHP). Busco nuevos desafíos como soporte TI o desarrollador, remoto o presencial en el Maule y alrededores.</p>
 
   <h2>Experiencia laboral</h2>
-  <div class="job"><h3>Ingeniero de Soporte TI</h3><div class="org">Aurora Australis S.A. · Teno, Región del Maule (presencial) · 10/2026 – Actualidad</div>
-    <ul class="b"><li>Soporte técnico e infraestructura de tecnologías de la información, jornada completa.</li></ul></div>
-  <div class="job"><h3>Técnico de Soporte TI</h3><div class="org">Ranco Cherries · Chimbarongo, Región de O'Higgins (presencial) · 09/2026 – 10/2026</div>
-    <ul class="b"><li>Soporte técnico e infraestructura de tecnologías de la información, jornada completa.</li></ul></div>
-  <div class="job"><h3>Ingeniero de Soporte TI</h3><div class="org">Tibox Chile · 04/2024 – 03/2026</div>
-    <ul class="b">
-      <li>Monitoreo y administración de redes, servidores y servicios críticos de clientes empresariales (Zabbix, Fortinet, VMware).</li>
-      <li>Resolución de incidentes por tickets, correo y teléfono: 5 o más tickets diarios y respuesta de 1 hora en emergencias.</li>
-      <li>Soporte de Windows Server, Active Directory, Azure, Microsoft 365, VPN y escritorios remotos.</li>
-      <li>Automatización con PowerShell, escalamiento de eventos críticos y documentación de soluciones.</li>
-    </ul></div>
-  <div class="job"><h3>Digitador y administrador del sistema de trazabilidad</h3><div class="org">APFRUT · 11/2023 – 01/2024</div>
-    <ul class="b">
-      <li>Administré el sistema que alimenta la máquina de selección UNITEC de cerezas: productores, cantidad de fruta y kilos procesados.</li>
-      <li>Control de tiempos de vaciado y cuantificación de recursos; análisis del proceso y propuestas de mejora.</li>
-    </ul></div>
-  <div class="job"><h3>Secretario Administrativo y soporte técnico</h3><div class="org">Sociedad de Telecomunicaciones Novavisión SpA · 01/2018 – 02/2022</div>
-    <ul class="b">
-      <li>Atención a clientes de TV cable e internet y derivación de requerimientos técnicos hasta su cierre.</li>
-      <li>Mantenimiento básico de routers y soporte operativo.</li>
-    </ul></div>
+  <div class="cv-job"><h3>Soporte TI</h3><div class="org">Aurora Australis S.A. · Teno, Región del Maule (presencial) · 10/2026 – Actualidad</div>
+    <ul class="b"><li>Mejoro la solución de los problemas de la empresa y ayudo a evitar que se repitan el próximo año, aportando al sistema informático de incidencias y cumpliendo los KPIs definidos por la empresa.</li><li>Resuelvo incidencias de los usuarios en el lugar donde ocurren, dando soporte presencial directamente en la planta.</li><li>Mejoro la respuesta de los equipos informáticos que se usan en la operación diaria de la planta.</li></ul></div>
+  <div class="cv-job"><h3>Técnico de Soporte TI</h3><div class="org">Ranco Cherries · Chimbarongo, Región de O&#x27;Higgins (presencial) · 09/2026 – 10/2026</div>
+    <ul class="b"><li>Soporte técnico e infraestructura de tecnologías de la información en jornada completa.</li></ul></div>
+  <div class="cv-job"><h3>Ingeniero de Soporte TI</h3><div class="org">Tibox Chile · 04/2024 – 03/2026</div>
+    <ul class="b"><li>Resolví 5 o más tickets diarios de clientes empresariales, con tiempo de respuesta de 1 hora en emergencias, atendiendo incidentes por sistema de tickets, correo y teléfono.</li><li>Mantuve la continuidad operativa de servidores, redes y servicios críticos de clientes empresariales mediante monitoreo con Zabbix y administración de Fortinet y VMware.</li><li>Gestioné usuarios, permisos y servicios en Windows Server, Active Directory, Azure, Microsoft 365, VPN y escritorios remotos.</li><li>Reduje tareas manuales repetitivas al automatizarlas con scripts de PowerShell.</li><li>Mejoré la trazabilidad y la base de conocimiento del equipo documentando las soluciones aplicadas y escalando a tiempo los eventos críticos.</li></ul></div>
+  <div class="cv-job"><h3>Digitador y administrador del sistema de trazabilidad</h3><div class="org">APFRUT (packing de cerezas) · 11/2023 – 01/2024</div>
+    <ul class="b"><li>Aseguré la trazabilidad de la fruta procesada por la máquina de selección UNITEC de cerezas, registrando productores, proveedores, cantidad de fruta recibida y kilos procesados.</li><li>Propuse mejoras para reducir ineficiencias del proceso a partir del control de los tiempos de vaciado y de la cuantificación de los recursos utilizados.</li><li>Coordiné con equipos técnicos y operativos del área de informática.</li></ul></div>
+  <div class="cv-job"><h3>Secretario Administrativo y soporte técnico</h3><div class="org">Sociedad de Telecomunicaciones Novavisión SpA · 01/2018 – 02/2022</div>
+    <ul class="b"><li>Llevé hasta su cierre los requerimientos técnicos de clientes de TV cable e internet, registrándolos, dándoles seguimiento y derivándolos a las áreas técnicas.</li><li>Atendí consultas de clientes y los orienté comercialmente según sus necesidades.</li><li>Realicé mantenimiento básico de routers y soporte operativo junto a las áreas técnicas.</li></ul></div>
 
-  <h2>Proyectos destacados</h2>
+  <h2>Proyectos</h2>
   <ul class="b">
-    <li><b>NutriCom</b>: sistema de gestión para nutricionistas (pacientes, consultas, medidas, planes de alimentación, agenda y reportes en PDF). Angular, TypeScript, Tailwind, Chart.js. <a href="https://franko2015.github.io/nutricom/">Demo</a> · <a href="https://github.com/Franko2015/nutricom">Código</a></li>
-    <li><b>Romayor</b>: tienda online de productos de aseo con carrito, despacho urbano o rural y pedidos por WhatsApp. JavaScript, HTML, CSS. <a href="https://mitienda-iota.vercel.app">Demo</a> · <a href="https://github.com/Franko2015/mitienda">Código</a></li>
-    <li><b>Shooter 2D</b>: videojuego de supervivencia con motor propio, jefe final y mapa procedural. JavaScript, Canvas 2D. <a href="https://totown.vercel.app">Demo</a> · <a href="https://github.com/Franko2015/totown">Código</a></li>
+    <li><b>Radio JIREH</b>: Resolví el bloqueo de audio por contenido mixto de una radio FM creando una función serverless en Vercel que reenvía la señal SHOUTcast por HTTPS; sitio y app instalable (PWA). JavaScript, Node.js. <a href="https://jireh-1035.vercel.app">Demo</a> · <a href="https://github.com/Franko2015/AppJIREH">Código</a></li>
+    <li><b>Modo Radio</b>: Construí el sitio oficial y la app instalable de una radio online que funciona en celular, PC y Smart TV, con rutas de API que leen Icecast en el servidor y modo TV navegable con control remoto. Next.js 16, React 19, TypeScript, Tailwind. <a href="https://modoradio.vercel.app">Demo</a> · <a href="https://github.com/Franko2015/AppModoRadio">Código</a></li>
+    <li><b>Códigos QR y de barras</b>: Desarrollé una PWA que genera códigos QR y de barras en 7 formatos y funciona sin internet, con SSR, pruebas en Vitest y despliegue automático con GitHub Actions. Angular 22, TypeScript. <a href="https://codigos-qr-barras.vercel.app">Demo</a> · <a href="https://github.com/Franko2015/codigos-qr-barras">Código</a></li>
+    <li><b>Tres en raya online</b>: Programé un juego multijugador en tiempo real con salas por código usando un servidor Node.js sin dependencias y Server-Sent Events, con validación de jugadas en el servidor. <a href="https://tictactoe-online-api-i23j.onrender.com">Demo</a> · <a href="https://github.com/Franko2015/tictactoe-online">Código</a></li>
+    <li><b>NutriCom</b>: Sistema de gestión para nutricionistas: pacientes, consultas, medidas, planes de alimentación, agenda y reportes en PDF. Angular, TypeScript, Tailwind, Chart.js. <a href="https://franko2015.github.io/nutricom">Demo</a> · <a href="https://github.com/Franko2015/nutricom">Código</a></li>
+    <li><b>Abyss Tether</b>: Juego 2D de exploración submarina en Godot 4.3 con modo historia de 6 capítulos, soporte de mando y exportación a un único .exe para Windows. GDScript, shaders. <a href="https://github.com/Franko2015/AbyssTether">Código</a></li>
   </ul>
 
+  <h2>Habilidades técnicas</h2>
+  <p class="skills-line"><b>Soporte e incidencias:</b> Gestión de incidencias con KPIs, sistema de tickets, mesa de ayuda, soporte presencial en planta, soporte remoto, escalamiento, documentación técnica</p>
+  <p class="skills-line"><b>Infraestructura:</b> Windows Server, Active Directory (avanzado), Docker (avanzado), Azure (intermedio), Microsoft 365 (intermedio), Linux (intermedio), VMware, Fortinet, VPN, Zabbix, PowerShell, redes (básico)</p>
+  <p class="skills-line"><b>Desarrollo:</b> PHP (avanzado), TypeScript (avanzado), Angular (intermedio), Node.js y Express (intermedio), MySQL (intermedio), Next.js, React, JavaScript, Tailwind CSS, PWA, APIs REST, JWT, Git, GitHub Actions, Kotlin y C# (básico)</p>
+
   <h2>Educación</h2>
-  <div class="job"><h3>Ingeniero en Informática</h3><div class="org">INACAP · Titulado en 2025</div>
-    <ul class="b"><li>Proyecto de título: ERP completo con asistente de IA para consultar la base de datos y detectar errores o fallas.</li></ul></div>
-  <div class="job"><h3>Analista Programador</h3><div class="org">INACAP, Curicó · Titulado en 2022</div>
-    <ul class="b"><li>Proyecto de título: sistema web para gestionar eventos (cumpleaños, educativos, recreativos) y sus asistentes.</li></ul></div>
+  <div class="cv-job"><h3>Ingeniero en Informática</h3><div class="org">INACAP · Titulado en 2025</div>
+    <ul class="b"><li>Proyecto de título: ERP completo con asistente de inteligencia artificial que consulta la base de datos en lenguaje natural y ayuda a detectar errores o fallas.</li></ul></div>
+  <div class="cv-job"><h3>Analista Programador</h3><div class="org">INACAP, sede Curicó · Titulado en 2022</div>
+    <ul class="b"><li>Proyecto de título: sistema web para gestionar eventos (cumpleaños, educativos y recreativos) y el control de sus asistentes.</li></ul></div>
 </article>
+</main>
 </body>
 </html>

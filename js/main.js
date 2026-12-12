@@ -1,30 +1,11 @@
 (function () {
   "use strict";
-  var USER = "Franko2015";
-  var G = "https://github.com/" + USER + "/";
-  var IMG = "assets/img/projects/";
-
-  var FEATURED = [
-    { title: "NutriCom", cat: "fullstack", img: IMG + "nutricom.webp", imgAlt: "Pantalla de configuración inicial de NutriCom",
-      tagline: "Sistema de gestión para nutricionistas",
-      desc: "Aplicación para llevar la consulta nutricional completa: fichas de pacientes, consultas, evaluaciones, medidas corporales, planes de alimentación y agenda, con reportes exportables a PDF.",
-      points: ["Panel con gráficos (Chart.js) y calendario de citas", "Calculadora nutricional, base de alimentos y plantillas de dieta", "Sesión protegida con guards, datos guardados en el navegador y exportación a PDF"],
-      tags: ["Angular 22", "TypeScript", "Tailwind 4", "SSR", "Chart.js", "jsPDF"],
-      code: [["Código", G + "nutricom"]], demo: "https://franko2015.github.io/nutricom/" },
-    { title: "Romayor", cat: "web", img: IMG + "mitienda.webp", imgAlt: "Portada de la tienda Romayor",
-      tagline: "Tienda online de productos de aseo con pedidos por WhatsApp",
-      desc: "Sitio de venta para un negocio local de Romeral: catálogo con carrito, cálculo de despacho urbano o rural, pedido mínimo y envío del pedido listo por WhatsApp, además de pago por transferencia.",
-      points: ["JavaScript puro, sin frameworks: rápido y ligero", "SEO, accesibilidad (salto al contenido, ARIA) y carga diferida de imágenes", "Sorteo mensual y métricas propias guardadas en el navegador"],
-      tags: ["JavaScript", "HTML", "CSS", "Vercel", "SEO"],
-      code: [["Código", G + "mitienda"]], demo: "https://mitienda-iota.vercel.app" },
-    { title: "Shooter 2D", cat: "web", img: IMG + "totown.webp", imgAlt: "Menú principal del juego Shooter 2D",
-      tagline: "Videojuego de supervivencia en el navegador",
-      desc: "Juego de disparos con vista cenital: sobrevive a oleadas de enemigos, sube de nivel, mejora tus habilidades y enfrenta al jefe final en el nivel 10. Programado desde cero, sin motor de juegos.",
-      points: ["Motor propio modular: bucle de juego, cámara, colisiones y entrada", "Mapa generado proceduralmente con biomas, oleadas, mini-jefes y sistema de mejoras", "Audio, partículas, partida guardada y tabla de clasificación"],
-      tags: ["JavaScript ES6", "Canvas 2D", "Vercel"],
-      code: [["Código", G + "totown"]], demo: "https://totown.vercel.app" }
-  ];
-  var KINDS = { fullstack: "Full-Stack", web: "Web", otros: "Móvil / Escritorio" };
+  var root = document.documentElement;
+  root.classList.add("js");
+  // Ruta hasta la raíz del sitio ("" en la portada, "../" en las subpáginas).
+  var BASE = document.body.getAttribute("data-root") || "";
+  var PROJECTS = window.PROJECTS || [];
+  var CATS = { web: "Aplicación web", juego: "Juego" };
 
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -32,108 +13,173 @@
     if (text != null) e.textContent = text;
     return e;
   }
-
-  /* Projects */
-  var grid = document.getElementById("featured");
-  FEATURED.forEach(function (p, i) {
-    var c = el("article", "card");
-    c.dataset.cat = p.cat;
-    var th = el("div", "thumb");
+  function link(text, href, cls) {
+    var a = el("a", cls, text);
+    a.href = href;
+    if (/^https?:/.test(href)) { a.target = "_blank"; a.rel = "noopener"; }
+    return a;
+  }
+  function thumb(p, eager) {
+    var t = el("div", "thumb");
     var img = el("img");
-    img.src = p.img; img.alt = p.imgAlt; img.width = 1200; img.height = 750;
-    img.loading = i < 3 ? "eager" : "lazy"; img.decoding = "async";
-    th.appendChild(img);
-    th.appendChild(el("span", "kind", KINDS[p.cat]));
-    c.appendChild(th);
-    var b = el("div", "body");
-    b.appendChild(el("h3", null, p.title));
-    b.appendChild(el("p", "tagline", p.tagline));
-    b.appendChild(el("p", "desc", p.desc));
-    var pts = el("ul", "points");
-    p.points.forEach(function (t) { pts.appendChild(el("li", null, t)); });
-    b.appendChild(pts);
+    img.src = BASE + p.img; img.alt = p.imgAlt; img.width = 1200; img.height = 750;
+    img.loading = eager ? "eager" : "lazy"; img.decoding = "async";
+    t.appendChild(img);
+    return t;
+  }
+  function meta(p) {
+    var m = el("p", "card-meta");
+    m.appendChild(el("span", null, CATS[p.cat]));
+    m.appendChild(el("span", "sep", "·"));
+    m.appendChild(el("span", null, p.demo ? "Demo en vivo" : "Solo código"));
+    return m;
+  }
+  function tags(list) {
     var ul = el("ul", "tags");
-    p.tags.forEach(function (t) { ul.appendChild(el("li", null, t)); });
-    b.appendChild(ul);
+    ul.setAttribute("aria-label", "Tecnologías");
+    list.forEach(function (t) { ul.appendChild(el("li", null, t)); });
+    return ul;
+  }
+  function links(p) {
     var l = el("div", "links");
-    if (p.demo) {
-      var d = el("a", "live", "Ver demo");
-      d.href = p.demo; d.target = "_blank"; d.rel = "noopener";
-      l.appendChild(d);
-    }
-    p.code.forEach(function (k) {
-      var a = el("a", null, k[0]);
-      a.href = k[1]; a.target = "_blank"; a.rel = "noopener";
-      l.appendChild(a);
-    });
-    b.appendChild(l);
-    c.appendChild(b);
-    grid.appendChild(c);
-  });
+    if (p.demo) l.appendChild(link("Ver demo", p.demo, "btn primary"));
+    l.appendChild(link(p.demo ? "Código" : "Ver código", p.repo, "btn"));
+    return l;
+  }
 
-  /* Theme */
-  var root = document.documentElement;
+  /* Portada: tarjetas compactas de los destacados */
+  var featured = document.getElementById("featured");
+  if (featured) {
+    PROJECTS.filter(function (p) { return p.featured; }).forEach(function (p) {
+      var c = el("article", "card");
+      c.appendChild(thumb(p, false));
+      var b = el("div", "card-body");
+      b.appendChild(meta(p));
+      b.appendChild(el("h3", null, p.title));
+      b.appendChild(el("p", "tagline", p.tagline));
+      b.appendChild(tags(p.tags.slice(0, 4)));
+      var l = links(p);
+      l.appendChild(link("Detalles", BASE + "proyectos/index.html#" + p.slug, "btn ghost"));
+      b.appendChild(l);
+      c.appendChild(b);
+      featured.appendChild(c);
+    });
+    var total = document.getElementById("total-projects");
+    if (total) total.textContent = PROJECTS.length;
+  }
+
+  /* Página de proyectos: ficha completa + filtros */
+  var list = document.getElementById("project-list");
+  if (list) {
+    PROJECTS.forEach(function (p, i) {
+      var c = el("article", "project");
+      c.id = p.slug;
+      c.dataset.cat = p.cat;
+      c.appendChild(thumb(p, i < 2));
+      var b = el("div", "card-body");
+      b.appendChild(meta(p));
+      b.appendChild(el("h2", null, p.title));
+      b.appendChild(el("p", "tagline", p.tagline));
+      b.appendChild(el("p", "desc", p.desc));
+      var ul = el("ul", "points");
+      p.points.forEach(function (t) { ul.appendChild(el("li", null, t)); });
+      b.appendChild(ul);
+      b.appendChild(tags(p.tags));
+      b.appendChild(links(p));
+      c.appendChild(b);
+      list.appendChild(c);
+    });
+
+    var chips = document.querySelectorAll(".chip[data-filter]");
+    var status = document.getElementById("filter-status");
+    chips.forEach(function (ch) {
+      var f = ch.dataset.filter;
+      var n = f === "all" ? PROJECTS.length : PROJECTS.filter(function (p) { return p.cat === f; }).length;
+      ch.querySelector(".count").textContent = "(" + n + ")";
+      ch.addEventListener("click", function () {
+        chips.forEach(function (o) { o.setAttribute("aria-pressed", String(o === ch)); });
+        var shown = 0;
+        list.querySelectorAll(".project").forEach(function (a) {
+          var on = f === "all" || a.dataset.cat === f;
+          a.hidden = !on;
+          if (on) shown++;
+        });
+        if (status) status.textContent = "Mostrando " + shown + (shown === 1 ? " proyecto" : " proyectos");
+      });
+    });
+
+    // Si se llega con #slug, llevar a esa ficha después de crearla.
+    if (location.hash) {
+      var target = document.getElementById(location.hash.slice(1));
+      if (target) target.scrollIntoView();
+    }
+  }
+
+  /* Tema claro / oscuro */
   var themeBtn = document.getElementById("theme");
   function applyTheme(t) {
     root.setAttribute("data-theme", t);
-    themeBtn.textContent = t === "dark" ? "☀️" : "🌙";
-    themeBtn.setAttribute("aria-label", t === "dark" ? "Cambiar a tema claro" : "Cambiar a tema oscuro");
+    if (themeBtn) themeBtn.setAttribute("aria-label", t === "dark" ? "Cambiar a tema claro" : "Cambiar a tema oscuro");
   }
-  var saved = null;
-  try { saved = localStorage.getItem("theme"); } catch (e) {}
-  applyTheme(saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
-  themeBtn.addEventListener("click", function () {
+  applyTheme(root.getAttribute("data-theme") || "light");
+  if (themeBtn) themeBtn.addEventListener("click", function () {
     var t = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
     applyTheme(t);
     try { localStorage.setItem("theme", t); } catch (e) {}
   });
 
-  /* Mobile menu */
+  /* Menú móvil */
   var menu = document.getElementById("menu");
   var menuBtn = document.getElementById("menu-btn");
-  menuBtn.addEventListener("click", function () {
-    var open = menu.classList.toggle("open");
-    menuBtn.setAttribute("aria-expanded", open);
-  });
-  menu.addEventListener("click", function (e) {
-    if (e.target.tagName === "A") { menu.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
-  });
-
-  /* Reveal + active nav */
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("reveal-in"); io.unobserve(e.target); } });
-  }, { threshold: 0.08 });
-  document.querySelectorAll(".reveal").forEach(function (n) { io.observe(n); });
-
-  var links = document.querySelectorAll("#menu a");
-  var spy = new IntersectionObserver(function (es) {
-    es.forEach(function (e) {
-      if (e.isIntersecting) {
-        links.forEach(function (a) { a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id); });
-      }
+  function closeMenu() { menu.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); menuBtn.setAttribute("aria-label", "Abrir menú"); }
+  if (menu && menuBtn) {
+    menuBtn.addEventListener("click", function () {
+      var open = menu.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(open));
+      menuBtn.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
     });
-  }, { rootMargin: "-45% 0px -50% 0px" });
-  document.querySelectorAll("main section[id]").forEach(function (s) { spy.observe(s); });
+    menu.addEventListener("click", function (e) { if (e.target.tagName === "A") closeMenu(); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && menu.classList.contains("open")) { closeMenu(); menuBtn.focus(); }
+    });
+  }
 
-  /* Photo with fallback */
+  /* Aparición suave al hacer scroll */
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.06 });
+    document.querySelectorAll(".reveal").forEach(function (n) { io.observe(n); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function (n) { n.classList.add("in"); });
+  }
+
+  /* Foto real si existe (assets/img/foto.jpg); si no, queda el avatar. */
   var photo = document.getElementById("photo");
-  var test = new Image();
-  test.onload = function () { photo.src = "assets/img/foto.jpg"; };
-  test.src = "assets/img/foto.jpg";
+  if (photo) {
+    var test = new Image();
+    test.onload = function () { photo.src = test.src; };
+    test.src = BASE + "assets/img/foto.jpg";
+  }
 
-  /* Copy */
+  /* Copiar datos de contacto */
   var toast = document.getElementById("toast");
+  var timer;
   document.querySelectorAll("[data-copy]").forEach(function (b) {
     b.addEventListener("click", function () {
-      var txt = b.dataset.copy;
-      var done = function () {
-        toast.textContent = "Copiado: " + txt;
+      var txt = b.getAttribute("data-copy");
+      var done = function (ok) {
+        if (!toast) return;
+        toast.textContent = ok ? "Copiado: " + txt : "No se pudo copiar. " + txt;
         toast.classList.add("show");
-        setTimeout(function () { toast.classList.remove("show"); }, 2200);
+        clearTimeout(timer);
+        timer = setTimeout(function () { toast.classList.remove("show"); }, 2200);
       };
-      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, done); else done();
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { done(true); }, function () { done(false); });
+      else done(false);
     });
   });
 
-  document.getElementById("year").textContent = new Date().getFullYear();
+  var year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
 })();

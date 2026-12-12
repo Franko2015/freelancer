@@ -2,8 +2,9 @@
 
 Cada portada muestra la arquitectura real del proyecto (capas y tecnologías
 confirmadas en el código), no una captura inventada.
-Uso: python tools/make_covers.py
+Uso: python tools/make_covers.py [slug ...]   (sin argumentos genera todas)
 """
+import sys
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -11,6 +12,11 @@ OUT = Path(__file__).resolve().parent.parent / "assets" / "img" / "projects"
 OUT.mkdir(parents=True, exist_ok=True)
 
 COVERS = {
+    "abysstether": {
+        "colors": ("#020617", "#0c4a6e", "#22d3ee"),
+        "nodes": [("Godot 4.3", "GDScript · física 2D"), ("Modo historia", "6 capítulos · 12 bitácoras"), ("Windows .exe", "Mando primero · teclado y ratón")],
+        "chips": ["Sonar con shader", "Gancho de remolque", "Taller de mejoras", "Partida guardada"],
+    },
     "cuaderno-online": {
         "colors": ("#1e1b4b", "#4338ca", "#a78bfa"),
         "nodes": [("Angular 21", "Tailwind 4 · PWA"), ("Google Gemini", "Chatbot de IA"), ("Capacitor 8", "Android · iOS")],
@@ -81,5 +87,6 @@ def build(slug, cfg):
     print("ok", slug)
 
 
-for slug, cfg in COVERS.items():
-    build(slug, cfg)
+wanted = sys.argv[1:] or list(COVERS)
+for slug in wanted:
+    build(slug, COVERS[slug])

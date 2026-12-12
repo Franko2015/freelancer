@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es-CL" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Archivo generado por tools/make_cv.py desde tools/cv_template.html. No editar a mano. -->
+<title>CV Franco Millanes Araya | Soporte TI y Desarrollador Full-Stack</title>
+<meta name="description" content="Currículum de Franco Millanes Araya, Ingeniero en Informática. Soporte TI en Aurora Australis y desarrollador full-stack en Curicó, Maule.">
+<link rel="canonical" href="https://franko2015.github.io/freelancer/cv.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231c1917'/%3E%3Ctext x='50' y='65' font-size='46' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EFM%3C/text%3E%3C/svg%3E">
+<script>(function(d){try{var t=localStorage.getItem("theme");d.setAttribute("data-theme",t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))}catch(e){}})(document.documentElement)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+<style>
+.cv{max-width:860px;margin:24px auto 64px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:48px 52px}
+.cv h1{font-size:34px;letter-spacing:-.03em;line-height:1.1;margin:0}
+.cv .role{color:var(--text);font-weight:600;margin:6px 0 14px;font-size:17px}
+.cv .contact-line{display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--muted);font-size:14.5px;margin:0 0 4px;padding:0;list-style:none}
+.cv .contact-line a{color:var(--muted)}
+.cv h2{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--faint);border-bottom:1px solid var(--line);padding-bottom:8px;margin:34px 0 16px}
+.cv h3{font-size:17px;margin:0;letter-spacing:-.01em}
+.cv p{margin:0 0 8px}
+.cv .cv-job{margin:0 0 20px}
+.cv .cv-job .org{color:var(--muted);font-size:14.5px;margin:2px 0 0}
+.cv ul.b{margin:8px 0 0;padding-left:20px;font-size:15px}
+.cv ul.b li{margin:0 0 5px}
+.cv .skills-line{font-size:15px;margin:0 0 8px}
+.cv-actions{max-width:860px;margin:32px auto 0;padding:0 24px;display:flex;gap:10px;flex-wrap:wrap}
+@media (max-width:700px){.cv{padding:26px 20px;margin:16px 12px 40px}.cv-actions{padding:0 12px}}
+@media print{
+  @page{margin:14mm}
+  body{background:#fff;color:#000;font-size:12px}
+  .cv{box-shadow:none;border:0;margin:0;padding:0;max-width:none;background:#fff}
+  .cv-actions,.skip{display:none!important}
+  .cv a{color:#000;text-decoration:none}
+  .cv h2{color:#000;border-color:#999}
+  .cv .cv-job{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#cv">Saltar al CV</a>
+<nav class="cv-actions" aria-label="Acciones del CV">
+  <a class="btn" href="index.html">← Volver al portafolio</a>
+  <button class="btn primary" type="button" onclick="window.print()">Guardar como PDF o imprimir</button>
+  <a class="btn" href="assets/cv/CV_Franco_Millanes_Soporte_TI.docx" download>Word: Soporte TI</a>
+  <a class="btn" href="assets/cv/CV_Franco_Millanes_Desarrollador.docx" download>Word: Desarrollador</a>
+</nav>
+
+<main>
+<article class="cv" id="cv">
+  <h1>Franco Millanes Araya</h1>
+  <p class="role">Ingeniero en Informática · Soporte TI · Desarrollador Full-Stack</p>
+  <ul class="contact-line">
+    <li>Romeral, Curicó, Región del Maule, Chile</li>
+    <li>+56 9 9811 0665</li>
+    <li><a href="mailto:francoding.dev@gmail.com">francoding.dev@gmail.com</a></li>
+  </ul>
+  <ul class="contact-line">
+    <li><a href="https://github.com/Franko2015">github.com/Franko2015</a></li>
+    <li><a href="https://franko2015.github.io/freelancer/">franko2015.github.io/freelancer</a></li>
+    <li><a href="https://www.linkedin.com/in/franco-millanes-araya-a69b2342b/">linkedin.com/in/franco-millanes-araya-a69b2342b</a></li>
+  </ul>
+  <ul class="contact-line"><li>Abierto a nuevos desafíos · Remoto o presencial en el Maule y zonas cercanas · Vehículo propio</li></ul>
+
+  <h2>Perfil profesional</h2>
+  <p>{{PROFILE}}</p>
+
+  <h2>Experiencia laboral</h2>
+{{JOBS}}
+
+  <h2>Proyectos</h2>
+  <ul class="b">
+{{PROJECTS}}
+  </ul>
+
+  <h2>Habilidades técnicas</h2>
+{{SKILLS}}
+
+  <h2>Educación</h2>
+{{EDUCATION}}
+</article>
+</main>
+</body>
+</html>

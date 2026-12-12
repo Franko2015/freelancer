@@ -4,11 +4,16 @@ Sitio estático (HTML + CSS + JS sin build) publicado con GitHub Pages en https:
 
 ## Estructura
 
-- `index.html`: página principal (portada, proyectos, sobre mí, habilidades, experiencia, contacto).
-- `cv.html`: CV imprimible. Los Word descargables están en `assets/cv/`.
-- `css/main.css`, `js/main.js`: estilos y lógica. Los proyectos destacados se definen en el arreglo `FEATURED` de `js/main.js`.
-- `assets/img/projects/`: capturas reales (`.webp`) y portadas de arquitectura (`.svg`).
-- `tools/make_covers.py`: genera las portadas SVG de proyectos sin demo en línea.
+- `index.html`: portada (trabajo actual, 4 proyectos destacados, habilidades, resumen de experiencia, contacto).
+- `proyectos/index.html`: ficha completa de todos los proyectos, con filtros (aplicaciones web / juegos). Cada ficha tiene ancla `#slug`.
+- `experiencia/index.html`: experiencia laboral, educación y habilidades con nivel.
+- `cv.html`: CV imprimible. **Se genera** con `python tools/make_cv.py` desde `tools/cv_template.html`; no editarlo a mano.
+- `assets/cv/*.docx`: CV en Word para ATS (Soporte TI y Desarrollador), generados por el mismo script (`pip install python-docx`).
+- `css/main.css`, `js/main.js`: estilos y lógica compartidos. Las subpáginas usan `<body data-root="../">` para resolver rutas.
+- `js/projects.js`: arreglo `PROJECTS` con todos los proyectos (`featured: true` = aparece en la portada, máximo 4).
+- `assets/img/projects/`: capturas reales (`.webp`, 1200×750) y portadas de arquitectura (`.svg`).
+- `tools/make_covers.py`: genera las portadas SVG de proyectos sin demo en línea (`python tools/make_covers.py <slug>`).
+- `sitemap.xml`: actualizar si se agrega una página.
 - `docs/referencias.md`: portafolios de referencia y principios de diseño.
 - `.claude/skills/`: skills de diseño instaladas (taste-skill, redesign-skill, ui-ux-pro-max, impeccable).
 - `.claude/agents/`: subagentes del proyecto.
@@ -35,5 +40,11 @@ Luego abrir http://localhost:8000. Para capturas de verificación se puede usar 
 
 1. Leer el repo y anotar lo comprobable (stack, funciones, despliegue).
 2. Conseguir una captura real de la demo o generar una portada con `tools/make_covers.py`.
-3. Agregar la entrada en `FEATURED` (`js/main.js`) con `tagline`, `desc`, 3 `points`, `tags` y enlaces.
-4. Probar en escritorio y móvil.
+3. Agregar la entrada en `PROJECTS` (`js/projects.js`) con `slug`, `cat`, `tagline`, `desc`, 3 `points`, `tags`, `repo` y `demo` (si responde 200).
+4. Si es de los mejores o más recientes, marcarlo `featured: true` y quitar la marca a otro (máximo 4).
+5. Si corresponde, agregarlo a `PROJECTS` en `tools/make_cv.py` y regenerar los CV.
+6. Probar en escritorio y móvil.
+
+## CV (ATS + fórmula XYZ)
+
+Los logros siguen la fórmula XYZ: "Logré [X], medido por [Y], haciendo [Z]". Solo se usan cifras reales; si falta la cifra, el logro se escribe sin ella (no se inventa).
